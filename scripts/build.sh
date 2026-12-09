@@ -27,15 +27,17 @@ echo "==> Building ${APP_NAME} v${VERSION}"
 
 # 1. Build universal binary
 echo "==> Building universal binary..."
-swift build -c release --arch arm64
-swift build -c release --arch x86_64
-
-ARM_BIN=".build/arm64-apple-macosx/release/${APP_NAME}"
-X86_BIN=".build/x86_64-apple-macosx/release/${APP_NAME}"
+# Ask SwiftPM where the binary lands: the output folder changed between
+# toolchains, and hard-coded paths silently packaged a stale July build.
+SWIFT_ARGS=(-c release --arch arm64 --arch x86_64)
+swift build "${SWIFT_ARGS[@]}"
+BUILT_BIN="$(swift build "${SWIFT_ARGS[@]}" --show-bin-path)/${APP_NAME}"
 
 mkdir -p "${BUILD_DIR}"
 UNIVERSAL_BIN="${BUILD_DIR}/${APP_NAME}"
-lipo -create -output "${UNIVERSAL_BIN}" "${ARM_BIN}" "${X86_BIN}"
+cp "${BUILT_BIN}" "${UNIVERSAL_BIN}"
+ARCHS="$(lipo -archs "${UNIVERSAL_BIN}")"
+[[ "${ARCHS}" == *arm64* && "${ARCHS}" == *x86_64* ]] || { echo "Not universal: ${ARCHS}"; exit 1; }
 echo "    Universal binary: $(file "${UNIVERSAL_BIN}" | sed 's/.*: //')"
 
 # 2. Assemble .app bundle
