@@ -117,9 +117,10 @@ MainActor.assumeIsolated {
 
     // 1. Menu bar strip: the exact NSImage the menu bar shows, on a dark menu-bar background.
     let segments = [
-        BarSegment(utilization: service.fiveHourUtilization, target: service.fiveHourTarget, label: "5h"),
         BarSegment(utilization: service.sevenDayUtilization, target: service.sevenDayTarget, label: "7d"),
-    ]
+    ] + service.modelLimitRows.prefix(1).map {
+        BarSegment(utilization: $0.utilization, target: $0.target, label: $0.name)
+    }
     let bar = ProgressBarRenderer.render(segments: segments)
     let pad: CGFloat = 14
     let stripH: CGFloat = 30

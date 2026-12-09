@@ -2,7 +2,7 @@
 
 A lightweight Mac menu bar app that tracks your Claude rate-limit usage: the 5-hour window, the 7-day window, and model-scoped weekly limits (e.g. a separate Fable allowance) — each with a pace marker showing where you'd be at a steady burn rate.
 
-<img src="docs/menubar.png" width="235" alt="Menu bar: 52% progress bar 5h, 62% progress bar 7d">
+<img src="docs/menubar.png" width="235" alt="Menu bar: 62% progress bar 7d, 31% progress bar Fable">
 
 At a glance you can see:
 - **Your current usage** per window (green bar)

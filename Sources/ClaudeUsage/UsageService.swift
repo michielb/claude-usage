@@ -12,6 +12,7 @@ enum ServiceState: Equatable {
 
 /// A ready-to-render row for a model-scoped weekly limit (e.g. Fable).
 struct ModelLimitRow {
+    let name: String
     let title: String
     let utilization: Double
     let target: Double
@@ -61,6 +62,7 @@ final class UsageService {
                 let target = paceTarget(resetDate: resetDate, window: week)
                 let name = limit.scope?.model?.displayName ?? "Model"
                 return ModelLimitRow(
+                    name: name,
                     title: "7-Day \(name)",
                     utilization: percent,
                     target: target,
