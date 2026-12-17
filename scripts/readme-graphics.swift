@@ -55,6 +55,7 @@ struct PanelShot: View {
                     resetString: service.sevenDayResetString,
                     aheadString: service.sevenDayAheadString
                 )
+                ForEach(service.productShares, id: \.name) { ProductShareView(share: $0) }
             }
             ForEach(Array(service.modelLimitRows.enumerated()), id: \.offset) { _, row in
                 Divider()
@@ -105,6 +106,8 @@ MainActor.assumeIsolated {
     let json = """
     {"five_hour": {"utilization": 52, "resets_at": "\(isoIn(2 * 3600 + 48 * 60))"},
      "seven_day": {"utilization": 62, "resets_at": "\(isoIn(3 * 86400 + 3600))"},
+     "seven_day_breakdown": {"rows": [{"key": "claude_code", "percent_of_limit": 52},
+                                      {"key": "cowork", "percent_of_limit": 10}]},
      "limits": [{"kind": "weekly_scoped", "percent": 31,
                  "resets_at": "\(isoIn(3 * 86400 + 3600))",
                  "scope": {"model": {"display_name": "Fable"}}}]}

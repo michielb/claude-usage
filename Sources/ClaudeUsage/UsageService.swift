@@ -20,6 +20,12 @@ struct ModelLimitRow {
     let aheadString: String?
 }
 
+/// One product's part of the 7-day total.
+struct ProductShare {
+    let name: String
+    let utilization: Double
+}
+
 @MainActor
 @Observable
 final class UsageService {
@@ -69,6 +75,17 @@ final class UsageService {
                     resetString: formatReset(resetDate),
                     aheadString: aheadString(utilization: percent, target: target, window: week)
                 )
+            }
+    }
+
+    /// Claude Code and Cowork as parts of the 7-day total. They share that one
+    /// limit. Empty when the API sends no breakdown.
+    var productShares: [ProductShare] {
+        let rows = usage?.sevenDayBreakdown?.rows ?? []
+        return [("claude_code", "Claude Code"), ("cowork", "Cowork")]
+            .compactMap { key, name in
+                guard let percent = rows.first(where: { $0.key == key })?.percentOfLimit else { return nil }
+                return ProductShare(name: name, utilization: percent)
             }
     }
 

@@ -12,7 +12,7 @@ Mac menu bar app that tracks Claude rate-limit usage: the 5-hour window, the 7-d
 - `UsageService.swift` — OAuth token retrieval (macOS Keychain), API polling every 3 min, service state machine, pace targets
 - `ProgressBarRenderer.swift` — NSImage-based progress bars for menu bar (plus compact "C" mode)
 - `MenuBarView.swift` — Menu bar label layout: `7d 62% ====+---- Fable 31% ==+------` (7-day total plus the first model-scoped weekly limit)
-- `DetailView.swift` — Dropdown panel with all usage tiers and controls
+- `DetailView.swift` — Panel with all usage tiers, the Claude Code / Cowork split of the 7-day total, and controls (used by both the dropdown and the HUD)
 - `FloatingPanel.swift` — Always-on-top HUD panel and its controller
 - `OnboardingView.swift` — First-run window when no credentials are found
 - `AppSettings.swift` — Compact mode setting, auto-enabled on narrow screens

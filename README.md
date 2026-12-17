@@ -17,6 +17,7 @@ Click the menu bar item for the full breakdown:
 ## Features
 
 - **Every usage tier** — the 5-hour window, the 7-day window, and any model-scoped weekly limits on your plan, each with its pace marker, an "Ahead by …" readout when you're over pace, and a reset countdown
+- **Claude Code and Cowork split** — the panel shows how much of the 7-day limit each one used
 - **Floating HUD** — an always-on-top mini panel, toggled from the dropdown
 - **Compact mode** — collapses the menu bar item to a single "C" (turns on automatically on narrow screens)
 - **Launch at Login** — a checkbox in the dropdown

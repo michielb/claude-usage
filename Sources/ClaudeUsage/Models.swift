@@ -6,6 +6,7 @@ struct UsageResponse: Codable, Sendable {
     let sevenDaySonnet: UsageTier?
     let sevenDayOpus: UsageTier?
     let limits: [Limit]?
+    let sevenDayBreakdown: UsageBreakdown?
 
     enum CodingKeys: String, CodingKey {
         case fiveHour = "five_hour"
@@ -13,6 +14,23 @@ struct UsageResponse: Codable, Sendable {
         case sevenDaySonnet = "seven_day_sonnet"
         case sevenDayOpus = "seven_day_opus"
         case limits
+        case sevenDayBreakdown = "seven_day_breakdown"
+    }
+}
+
+/// How the 7-day total splits over products (Claude Code, Cowork, ...).
+struct UsageBreakdown: Codable, Sendable {
+    let rows: [BreakdownRow]?
+}
+
+struct BreakdownRow: Codable, Sendable {
+    let key: String?
+    /// Share of the weekly limit. The rows add up to the 7-day total.
+    let percentOfLimit: Double?
+
+    enum CodingKeys: String, CodingKey {
+        case key
+        case percentOfLimit = "percent_of_limit"
     }
 }
 

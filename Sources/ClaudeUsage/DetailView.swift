@@ -49,6 +49,7 @@ struct DetailView: View {
                     resetString: service.sevenDayResetString,
                     aheadString: service.sevenDayAheadString
                 )
+                ForEach(service.productShares, id: \.name) { ProductShareView(share: $0) }
             }
 
             ForEach(Array(service.modelLimitRows.enumerated()), id: \.offset) { _, row in
@@ -172,6 +173,32 @@ struct DetailView: View {
                 EmptyView()
             }
         }
+    }
+}
+
+/// Smaller row under the 7-day total. No pace marker: a product has no limit of its own.
+struct ProductShareView: View {
+    let share: ProductShare
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(share.name)
+                Spacer()
+                Text("\(Int(share.utilization))%").monospacedDigit()
+            }
+            .font(.caption)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Rectangle().fill(.quaternary)
+                    Rectangle()
+                        .fill(.green)
+                        .frame(width: geo.size.width * CGFloat(min(share.utilization, 100) / 100))
+                }
+            }
+            .frame(height: 5)
+        }
+        .padding(.leading, 12)
     }
 }
 
