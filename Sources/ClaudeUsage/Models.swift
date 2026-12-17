@@ -63,5 +63,9 @@ private func parseISODate(_ string: String?) -> Date? {
     guard let string = string else { return nil }
     let formatter = ISO8601DateFormatter()
     formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    if let date = formatter.date(from: string) { return date }
+    // The API sends whole seconds too ("23:00:00+00:00"), and the formatter
+    // rejects those while .withFractionalSeconds is set.
+    formatter.formatOptions = [.withInternetDateTime]
     return formatter.date(from: string)
 }

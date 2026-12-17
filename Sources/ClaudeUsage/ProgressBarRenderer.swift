@@ -29,7 +29,7 @@ enum ProgressBarRenderer {
             let percentW = (percentText as NSString).size(withAttributes: textAttr).width
             let labelW = (seg.label as NSString).size(withAttributes: textAttr).width
             segmentWidths.append((percentW, barWidth, labelW))
-            totalWidth += percentW + spacing + barWidth + spacing + labelW
+            totalWidth += labelW + spacing + percentW + spacing + barWidth
             if i < segments.count - 1 {
                 totalWidth += segmentGap
             }
@@ -41,6 +41,12 @@ enum ProgressBarRenderer {
             for (i, seg) in segments.enumerated() {
                 let percentText = "\(Int(seg.utilization))%"
                 let widths = segmentWidths[i]
+
+                // Label
+                let labelHeight = (seg.label as NSString).size(withAttributes: textAttr).height
+                let labelY = (rect.height - labelHeight) / 2
+                (seg.label as NSString).draw(at: NSPoint(x: x, y: labelY), withAttributes: textAttr)
+                x += widths.label + spacing
 
                 // Percentage text
                 let textHeight = (percentText as NSString).size(withAttributes: textAttr).height
@@ -100,13 +106,7 @@ enum ProgressBarRenderer {
                     hLine.stroke()
                 }
 
-                x += barWidth + spacing
-
-                // Label
-                let labelHeight = (seg.label as NSString).size(withAttributes: textAttr).height
-                let labelY = (rect.height - labelHeight) / 2
-                (seg.label as NSString).draw(at: NSPoint(x: x, y: labelY), withAttributes: textAttr)
-                x += widths.label + segmentGap
+                x += barWidth + segmentGap
             }
 
             return true

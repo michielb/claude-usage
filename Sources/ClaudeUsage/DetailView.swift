@@ -38,10 +38,10 @@ struct DetailView: View {
                     resetString: service.fiveHourResetString,
                     aheadString: service.fiveHourAheadString
                 )
+                Divider()
             }
 
             if let sevenDay = service.usage?.sevenDay {
-                Divider()
                 UsageTierView(
                     title: "7-Day Usage",
                     utilization: sevenDay.utilization,
